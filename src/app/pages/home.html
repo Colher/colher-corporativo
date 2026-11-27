@@ -1,0 +1,149 @@
+@let t = i18n.t();
+
+<!-- Hero: la tesis del sitio -->
+<section class="hero">
+  <div class="container grid">
+    <div class="copy">
+      <span class="kicker">{{ t.home.kicker }}</span>
+      <h1>{{ t.home.title }} <em>{{ t.home.titleAccent }}</em>.</h1>
+      <p class="lead">{{ t.home.lead }}</p>
+      <div class="ctas">
+        <a routerLink="/proveedores" class="btn btn-action">{{ t.home.ctaBrand }} <app-icon name="arrow" [size]="18" /></a>
+        <a routerLink="/clientes" class="btn btn-line">{{ t.home.ctaRetail }}</a>
+      </div>
+    </div>
+
+    <div class="visual">
+      <figure class="ph a"><img src="img/Almacenamiento-02-web.jpg" alt="Almacén de Colher en Santa Cruz" width="600" height="900" /></figure>
+      <figure class="ph b"><img src="img/Exhibicion-02-web.jpg" alt="Exhibición de productos en un punto de venta" width="600" height="900" /></figure>
+      <div class="bpa">
+        <img src="img/sello-bpa.png" alt="" width="56" height="56" />
+        <span>{{ t.home.bpaBadge }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cifras -->
+<section class="stats">
+  <div class="container row">
+    @for (s of t.home.stats; track s.label) {
+      <div class="stat">
+        <b class="tabular">{{ s.value }}</b>
+        <span>{{ s.label }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Proceso -->
+<section class="section">
+  <div class="container">
+    <div class="head">
+      <span class="kicker">{{ t.home.processKicker }}</span>
+      <h2>{{ t.home.processTitle }}</h2>
+      <p>{{ t.home.processLead }}</p>
+    </div>
+    <ol class="process">
+      @for (s of t.home.process; track s.title; let i = $index) {
+        <li>
+          <div class="pimg"><img [src]="processImages[i]" [alt]="s.title" loading="lazy" width="410" height="460" /></div>
+          <div class="pbody">
+            <span class="pn tabular">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            <h3><app-icon [name]="processIcons[i]" [size]="22" /> {{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+    <a routerLink="/servicios" class="link-arrow more">{{ t.common.seeMore }} <app-icon name="arrow" [size]="18" /></a>
+  </div>
+</section>
+
+<!-- Canales -->
+<section class="section primary">
+  <div class="container">
+    <div class="head">
+      <span class="kicker">{{ t.home.channelsKicker }}</span>
+      <h2>{{ t.home.channelsTitle }}</h2>
+      <p>{{ t.home.channelsLead }}</p>
+    </div>
+    <ul class="channels">
+      @for (c of t.channels.items; track c.tag; let i = $index) {
+        <li>
+          <span class="ci"><app-icon [name]="channelIcons[i]" [size]="24" /></span>
+          <span class="tag">{{ c.tag }}</span>
+          <h3>{{ c.title }}</h3>
+        </li>
+      }
+    </ul>
+    <div class="retailers">
+      <span>{{ t.home.retailersTitle }}</span>
+      <ul>
+        @for (r of retailers; track r) {
+          <li>{{ r }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Marcas -->
+<section class="section">
+  <div class="container">
+    <div class="head-row">
+      <div class="head">
+        <span class="kicker">{{ t.home.brandsKicker }}</span>
+        <h2>{{ t.home.brandsTitle }}</h2>
+        <p>{{ t.home.brandsLead }}</p>
+      </div>
+      <a routerLink="/marcas" class="link-arrow">{{ t.home.brandsCta }} <app-icon name="arrow" [size]="18" /></a>
+    </div>
+    <ul class="logos">
+      @for (b of logos; track b.slug) {
+        <li>
+          <a [routerLink]="['/marcas', b.slug]" [attr.aria-label]="b.name"><img [src]="b.logo" [alt]="b.name" loading="lazy" width="300" height="300" /></a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- Testimonios -->
+<section class="section ice">
+  <div class="container">
+    <div class="head">
+      <span class="kicker">{{ t.home.testimonialsKicker }}</span>
+      <h2>{{ t.home.testimonialsTitle }}</h2>
+    </div>
+    <div class="quotes">
+      @for (q of testimonials; track q.name) {
+        <figure>
+          <app-icon name="quote" [size]="34" />
+          <blockquote lang="es">{{ q.quote }}</blockquote>
+          <figcaption>
+            <img [src]="q.photo" [alt]="q.name" width="56" height="56" loading="lazy" />
+            <div>
+              <strong>{{ q.name }}</strong>
+              <span>{{ q.role }} · {{ q.company }}</span>
+            </div>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Equipo -->
+<section class="team">
+  <img src="img/Equipo-02-web.jpg" alt="Equipo de Colher frente al centro de distribución" width="1536" height="735" loading="lazy" />
+  <div class="container">
+    <div class="team-card">
+      <h2>{{ t.home.teamTitle }}</h2>
+      <p>{{ t.home.teamText }}</p>
+      <a routerLink="/nosotros" class="link-arrow">{{ t.nav.about }} <app-icon name="arrow" [size]="18" /></a>
+    </div>
+  </div>
+</section>
+
+<app-cta-band />

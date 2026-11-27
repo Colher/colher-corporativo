@@ -1,0 +1,362 @@
+/* =========================================================================
+   Colher — sitio corporativo (B2B)
+   Paleta: #9DB9D8 primario y predominante · #CFDCE9 fondos · #5281AF acción
+           #0C2E60 uso mínimo (palabras destacadas, foco) · #FFFFFF
+   Sobre #9DB9D8 el texto va oscuro (--on-primary): el blanco no tiene contraste.
+   Los tres arcos del logo (verde, amarillo, rojo) marcan el recorrido del producto.
+   Tipografía: Sora (títulos) · Manrope (texto) · JetBrains Mono (datos y etiquetas)
+   ========================================================================= */
+:root {
+  --primary: #9db9d8;
+  --primary-soft: #b7cce3;
+  --on-primary: #14263f;
+  --ice: #cfdce9;
+  --ice-50: #eef3f9;
+  --blue: #5281af;
+  --blue-600: #436f9b;
+  --navy: #0c2e60;
+
+  --arc-green: #0f8a3c;
+  --arc-yellow: #f5b800;
+  --arc-red: #d7192d;
+
+  --heading: #1d3150;
+  --text: #2a3a52;
+  --text-2: #55627a;
+  --muted: #7f8ca1;
+  --border: #dbe4ee;
+  --bg: #ffffff;
+  --bg-2: #f4f7fb;
+
+  --display: 'Sora', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 10px 30px -12px rgba(20, 38, 63, 0.25);
+  --container: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+  color: var(--heading);
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+.kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.section {
+  padding-block: clamp(56px, 8vw, 96px);
+}
+
+.section.tint {
+  background: var(--bg-2);
+}
+
+.section.ice {
+  background: var(--ice-50);
+}
+
+.section.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+
+  h2,
+  h3 {
+    color: var(--on-primary);
+  }
+
+  .kicker {
+    color: var(--on-primary);
+    opacity: 0.75;
+  }
+}
+
+.head {
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+
+  h2 {
+    font-size: clamp(28px, 3.6vw, 42px);
+    font-weight: 700;
+  }
+
+  p {
+    font-size: 17px;
+    color: var(--text-2);
+  }
+
+  &.center {
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
+.section.primary .head p {
+  color: var(--on-primary);
+  opacity: 0.85;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 24px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.btn-action {
+  background: var(--blue);
+  color: #fff;
+
+  &:hover {
+    background: var(--blue-600);
+  }
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+
+  &:hover {
+    background: var(--primary-soft);
+  }
+}
+
+.btn-line {
+  background: transparent;
+  color: var(--on-primary);
+  border-color: var(--on-primary);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.35);
+  }
+}
+
+.btn-white {
+  background: #fff;
+  color: var(--heading);
+
+  &:hover {
+    background: var(--ice-50);
+  }
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--blue);
+
+  &:hover {
+    color: var(--blue-600);
+    gap: 10px;
+  }
+}
+
+/* ---------- Formularios ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+
+  label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--heading);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(82, 129, 175, 0.18);
+    }
+
+    &.ng-invalid.ng-touched {
+      border-color: var(--arc-red);
+    }
+  }
+
+  textarea {
+    height: auto;
+    min-height: 110px;
+    padding: 12px 14px;
+    resize: vertical;
+  }
+
+  .err {
+    font-size: 12.5px;
+    color: var(--arc-red);
+  }
+}
+
+.demo-note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--text-2);
+  background: var(--ice-50);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.success {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 32px 16px;
+
+  .ok {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--arc-green);
+    color: #fff;
+  }
+
+  h3 {
+    font-size: 22px;
+  }
+
+  p {
+    color: var(--text-2);
+    max-width: 44ch;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
