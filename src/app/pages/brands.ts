@@ -1,6 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MONO_LOGOS } from '../data/logos';
 import { PORTFOLIO, brandBySlug } from '../data/portfolio';
+
+/** Logo blanco recortado al contenido, para centrarlo bien sobre el fondo azul. */
+const mono = (logo?: string | null) => (logo && MONO_LOGOS[logo]?.src) || logo || '';
 import { LangService } from '../i18n/lang.service';
 import { CtaBand, PageHero } from '../shared/blocks';
 import { Icon } from '../shared/icon';
@@ -33,7 +37,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
                 <a [routerLink]="['/marcas', b.slug]">
                   <span class="logo">
                     @if (b.logo) {
-                      <img [src]="b.logo" [alt]="b.name" width="300" height="300" loading="lazy" />
+                      <img [src]="mono(b.logo)" [alt]="b.name" width="300" height="300" loading="lazy" />
                     } @else {
                       <b>{{ b.name }}</b>
                     }
@@ -74,7 +78,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
     .grid a { display: grid; border: 1.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: transform .2s, box-shadow .2s; }
     .grid a:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
     .logo { aspect-ratio: 1.5; background: var(--blue); display: grid; place-items: center; overflow: hidden; }
-    .logo img { width: 100%; height: 100%; object-fit: cover; }
+    .logo img { width: 72%; height: 62%; object-fit: contain; }
     .logo b { color: #fff; font: 800 20px var(--display); text-transform: uppercase; letter-spacing: .04em; text-align: center; padding: 0 10px; }
     .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 14px 16px; }
     .meta strong { font-family: var(--display); color: var(--heading); }
@@ -91,6 +95,7 @@ export class BrandsPage {
   protected i18n = inject(LangService);
   protected q = signal('');
   protected total = PORTFOLIO.length;
+  protected mono = mono;
   protected list = computed(() => {
     const q = norm(this.q().trim());
     return q ? PORTFOLIO.filter((b) => norm(b.name).includes(q)) : PORTFOLIO;
@@ -113,7 +118,7 @@ export class BrandsPage {
           <div class="row">
             <span class="logo">
               @if (b.logo) {
-                <img [src]="b.logo" [alt]="b.name" width="300" height="300" />
+                <img [src]="mono(b.logo)" [alt]="b.name" width="300" height="300" />
               } @else {
                 <b>{{ b.name }}</b>
               }
@@ -163,7 +168,7 @@ export class BrandsPage {
     .row { display: grid; grid-template-columns: 260px 1fr; gap: 36px; align-items: center; }
     @media (max-width: 700px) { .row { grid-template-columns: 1fr; } .logo { max-width: 260px; } }
     .logo { aspect-ratio: 1.3; background: var(--blue); border-radius: var(--radius-lg); display: grid; place-items: center; overflow: hidden; }
-    .logo img { width: 100%; height: 100%; object-fit: cover; }
+    .logo img { width: 72%; height: 62%; object-fit: contain; }
     .logo b { color: #fff; font: 800 26px var(--display); text-transform: uppercase; text-align: center; padding: 0 12px; }
     .info { display: grid; gap: 18px; }
     h1 { color: var(--on-primary); font-size: clamp(34px, 5vw, 56px); font-weight: 800; }
@@ -187,6 +192,7 @@ export class BrandDetailPage {
   readonly slug = input.required<string>();
   protected i18n = inject(LangService);
   protected brand = computed(() => brandBySlug(this.slug()));
+  protected mono = mono;
   constructor() {
     effect(() => this.i18n.setTitle(this.brand()?.name ?? this.i18n.t().nav.brands));
   }

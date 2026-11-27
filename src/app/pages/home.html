@@ -89,7 +89,7 @@
 </section>
 
 <!-- Marcas -->
-<section class="section">
+<section class="section brands-sec">
   <div class="container">
     <div class="head-row">
       <div class="head">
@@ -99,13 +99,31 @@
       </div>
       <a routerLink="/marcas" class="link-arrow">{{ t.home.brandsCta }} <app-icon name="arrow" [size]="18" /></a>
     </div>
-    <ul class="logos">
-      @for (b of logos; track b.slug) {
-        <li>
-          <a [routerLink]="['/marcas', b.slug]" [attr.aria-label]="b.name"><img [src]="b.logo" [alt]="b.name" loading="lazy" width="300" height="300" /></a>
-        </li>
-      }
-    </ul>
+  </div>
+
+  <!-- Banda en movimiento: cada fila se repite dos veces para que el desplazamiento sea continuo -->
+  <div class="band">
+    @for (row of logoRows; track $index; let r = $index) {
+      <div class="marquee" [class.reverse]="r % 2 === 1" [style.--dur.s]="row.length * 4.5">
+        <div class="track">
+          @for (copy of [0, 1]; track copy) {
+            <ul [attr.aria-hidden]="copy === 1 ? 'true' : null">
+              @for (b of row; track b.src) {
+                <li>
+                  @if (b.slug) {
+                    <a [routerLink]="['/marcas', b.slug]" [attr.tabindex]="copy === 1 ? -1 : null" [attr.aria-label]="b.name">
+                      <img [src]="b.src" [alt]="copy === 1 ? '' : b.name" [width]="b.w" [height]="b.h" loading="lazy" />
+                    </a>
+                  } @else {
+                    <img [src]="b.src" [alt]="copy === 1 ? '' : b.name" [width]="b.w" [height]="b.h" loading="lazy" />
+                  }
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </div>
+    }
   </div>
 </section>
 
